@@ -197,7 +197,7 @@ async function saveLearnerProfileCloud(profile){
  const {error}=await sbClient.rpc('save_learner_profile',{p_id:profile.profileId||getStableProfileId(),p_status:profile.status,p_gender:profile.gender,p_age:Number(profile.age),p_age_groups:profile.ageGroups||[]});
  const status=document.getElementById('profileStatus');
  if(error){console.error('บันทึกข้อมูลผู้เรียนลง Supabase ไม่สำเร็จ:',error.message);if(status)status.textContent='บันทึกในเครื่องแล้ว แต่ Supabase ยังไม่สำเร็จ: '+error.message+' (ตรวจว่ารัน SQL ฟังก์ชัน save_learner_profile แล้ว)';return false;}
- if(status)status.textContent='บันทึกข้อมูลผู้เรียนในเครื่องและ Supabase แล้ว ('+profile.status+');
+ if(status)status.textContent='บันทึกข้อมูลผู้เรียนในเครื่องและ Supabase แล้ว ('+profile.status+')';
  return true;
 }
 function connectSupabase(){
