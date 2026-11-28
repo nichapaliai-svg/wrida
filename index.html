@@ -1291,10 +1291,35 @@ function changePaliTourStep(stepNum) {
         <i class="fa-solid fa-book-open text-lg text-cyan-500 mb-1"></i>
         <span class="font-medium text-[11px]">1. ธรรมกับAI</span></a></div>
 <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm hover:shadow-md transition">
-    <a href="บาลีไวยากรณ์สรุป.pdf"target="_blank"onclick="if(typeof loadPdfToMainView === 'function') { event.preventDefault(); if(document.getElementById('welcome-message')) document.getElementById('welcome-message').classList.add('hidden'); loadPdfToMainView('ตำราเรียนสรุป', 'บาลีไวยากรณ์สรุป.pdf'); const frames = document.querySelectorAll('iframe'); frames.forEach(f => f.classList.remove('hidden')); }"
+    <a href="บาลีไวยากรณ์สรุป.pdf"
+       target="_blank"
+       onclick="
+          if (window.innerWidth <= 1024) {
+              return true;
+          }
+
+          if (typeof loadPdfToMainView === 'function') {
+              event.preventDefault();
+
+              const welcome = document.getElementById('welcome-message');
+              if (welcome) welcome.classList.add('hidden');
+
+              loadPdfToMainView(
+                  'ตำราเรียนสรุป',
+                  'บาลีไวยากรณ์สรุป.pdf'
+              );
+
+              const frames = document.querySelectorAll('iframe');
+              frames.forEach(f => f.classList.remove('hidden'));
+          }
+       "
        class="flex flex-col items-center justify-center h-full gap-1.5 text-xs text-slate-600 hover:text-cyan-600 no-underline">
+
         <i class="fa-solid fa-book-open text-lg text-cyan-500 mb-1"></i>
-        <span class="font-medium text-[11px]">2. ตำราเรียนสรุป</span></a></div>
+        <span class="font-medium text-[11px]">2. ตำราเรียนสรุป</span>
+
+    </a>
+</div>
 <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm hover:shadow-md transition">
     <a href="ธาตุอาขยาต ๘ หมวด.html"target="_blank"onclick="if(typeof loadPdfToMainView === 'function') { event.preventDefault(); if(document.getElementById('welcome-message')) document.getElementById('welcome-message').classList.add('hidden'); loadPdfToMainView('ธาตุอาขยาต ๘ หมวด', 'ธาตุอาขยาต ๘ หมวด.html'); const frames = document.querySelectorAll('iframe'); frames.forEach(f => f.classList.remove('hidden')); }"
        class="flex flex-col items-center justify-center h-full gap-1.5 text-xs text-slate-600 hover:text-cyan-600 no-underline">
